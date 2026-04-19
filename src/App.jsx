@@ -1445,6 +1445,26 @@ const EPISODES = [
    insight:"La diferencia entre modelos que se sienten 'utilitarios' y modelos que se sienten 'artesanales' no es técnica — es de carácter. Un modelo utilitario responde preguntas. Un modelo artesanal tiene una voz, perspectiva, y genera la sensación de que hay una entidad con criterio propio detrás. Que cite a Claude específicamente como 'artesanal' dice algo sobre cómo las decisiones de diseño de personalidad de Anthropic se traducen en percepción.",
    question:"Si Claude se percibe como artesanal porque tiene carácter y criterio propio, ¿esa percepción es duradera cuando el usuario acumula suficiente interacción para notar inconsistencias? ¿O el carácter, como en relaciones humanas, se vuelve más valioso cuando sobrevive el contacto con la realidad?"},
   // ── THE KNOWLEDGE PROJECT ──────────────────────────────────────
+  {id:"1000751142017",show:"knowledge",date:"24 feb 2026",dur:"38min",
+   url:"https://podcasts.apple.com/mx/podcast/the-knowledge-project/id990149481?i=1000751142017",
+   title:"[Outliers] The Obsession That Built Nike | Phil Knight",
+   relevance:{work:3,personal:4,prev:3},
+   tldr:"Shane Parrish narra (sin entrevista) cómo Knight construyó Nike operando en insolvencia técnica durante casi 20 años — banco, proveedor y gobierno en su contra al mismo tiempo en múltiples ocasiones. El argumento central: la obsesión no es una cualidad de personalidad, es una ventaja competitiva estructural.",
+   sections:[
+     {title:"Las tres crisis que casi matan a Nike",items:[
+       "Bank of California corta el crédito sin previo aviso en plena expansión — Knight consigue financiamiento japonés por relaciones construidas años antes sin saber que las necesitaría",
+       "Onitsuka (Asics) decide cortar a Knight y quedarse con el mercado americano cuando el negocio crece — Knight ya desarrollaba en secreto su propia línea, pero el timing casi lo destruye",
+       "El gobierno de EE.UU. exige $25M en impuestos retroactivos por subdeclaración de importaciones — Knight pelea durante años. Gana, pero el costo casi lo hunde en el proceso",
+     ]},
+     {title:"El patrón: riesgo inmediato tras cada crisis",items:[
+       "Cada vez que una crisis se resuelve, Knight toma el siguiente riesgo antes de consolidar. No hay período de 'respirar y estabilizar' — el momentum requiere movimiento aunque el suelo sea inestable",
+       "El equipo original ('Buttfaces') era pequeño, leal y dispuesto a trabajar por casi nada durante años — la cohesión en escasez extrema es lo que permitió sobrevivir cada crisis",
+       "Nike lanzó justo cuando la cultura del jogging americano explotó en los 70s — Knight no creó la ola, pero llevaba años construyendo infraestructura mientras nadie más la consideraba necesaria",
+     ]},
+   ],
+   insight:"Nike no sobrevivió porque Knight era más inteligente o tenía más recursos — sobrevivió porque tenía una tolerancia al riesgo existencial que sus competidores no podían igualar. La obsesión no es una cualidad de personalidad: es una ventaja competitiva estructural cuando el mercado castiga la timidez. Knight no podía imaginar no hacerlo — y eso hacía imposible rendirse cuando cualquier persona razonable lo haría.",
+   question:"Solo escuchamos de founders obsesionados que tenían razón. ¿La obsesión que distingue a los que construyen cosas grandes es una ventaja real, o es puro survivorship bias — y hay un cementerio lleno de founders igual de obsesionados que simplemente estaban equivocados?"},
+
   {id:"1000747848864",show:"knowledge",ep:"Ep. 267",date:"3 feb 2026",dur:"1h 36min",
    url:"https://podcasts.apple.com/mx/podcast/the-knowledge-project/id990149481?i=1000747848864",
    title:"The Psychology of Power | Michael Ovitz",
@@ -2076,9 +2096,9 @@ export default function App(){
   const artworks = STATIC_COVERS;
 
   useEffect(()=>{
-    try{const s=localStorage.getItem(SAVED_KEY);if(s)setSavedEps(JSON.parse(s));}catch{}
+    window.storage?.get(SAVED_KEY).then(s=>{if(s)setSavedEps(JSON.parse(s.value));}).catch(()=>{});
   },[]);
-  const saveNew=async(ep)=>{const updated=[ep,...savedEps];setSavedEps(updated);try{localStorage.setItem(SAVED_KEY,JSON.stringify(updated));}catch{}setView("lib");};
+  const saveNew=async(ep)=>{const updated=[ep,...savedEps];setSavedEps(updated);try{await window.storage?.set(SAVED_KEY,JSON.stringify(updated));}catch{}setView("lib");};
   const toggleCollapse=(show)=>setCollapsed(c=>({...c,[show]:!c[show]}));
   const allEps=[...EPISODES,...savedEps];
   const filtered=allEps.filter(ep=>{
